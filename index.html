@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Manestream demo site. Dhaaga is a fictional product; every name and number is sample content. -->
+<title>Dhaaga · Your twin meets the rishtas. You meet one.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Dhaaga, a satirical concept: an AI twin of you sits through a million first meetings, and you meet one person. A Manestream demo.">
+<meta name="theme-color" content="#F4ECDD">
+<link rel="preload" href="fonts/schibsted-grotesk-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Rough ink edge: a turbulence displacement that the script re-seeds every few frames so edges "boil" -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence id="inkNoise" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="1" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence id="wobNoise" type="turbulence" baseFrequency="0.02" numOctaves="1" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="loader" aria-live="polite">
+  <div class="loader__lines">
+    <p data-p="0">Waking your twin <b>0%</b></p>
+    <p data-p="1">Reading 11 years of family WhatsApp <b>0%</b></p>
+    <p data-p="2">Learning how you laugh <b>0%</b></p>
+    <p data-p="3">Booking a table for two <b>0%</b></p>
+  </div>
+  <div class="loader__gate" hidden>
+    <p class="loader__note">A concept. Your twin is not real yet.</p>
+    <button class="btn btn--black loader__enter" type="button"><span class="dot"></span>Enter</button>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="nav__bar">
+    <a class="nav__logo ink" href="#top" aria-label="Dhaaga, home">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 14c6-10 12 8 18-2s12-8 18 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>dhaaga</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#app"><i class="ic ic--app"></i>App</a>
+      <a href="#connect"><i class="ic ic--how"></i>How it works</a>
+      <a href="#model"><i class="ic ic--model"></i>The model</a>
+      <a href="#lives"><i class="ic ic--sim"></i>Simulation</a>
+      <a href="#pricing"><i class="ic ic--price"></i>Pricing</a>
+      <svg class="nav__squiggle" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 7c10-6 14 6 24 0s14-6 24 0 14 6 24 0 14-6 24 0 14 6 20 0" fill="none" stroke="#E0267D" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg class="nav__circle" viewBox="0 0 140 54" aria-hidden="true"><path d="M70 4C30 3 4 14 6 28s40 23 68 22 60-10 60-25S98 3 52 8" fill="none" stroke="#E0267D" stroke-width="2" stroke-linecap="round"/></svg>
+    </nav>
+    <a class="btn btn--waitlist" href="#join"><span class="dot"></span>Join the waitlist</a>
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+  </div>
+  <svg class="thread" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path id="threadPath" d="" fill="none" stroke="#E0267D" stroke-width="2"/></svg>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <a href="#app">App</a><a href="#connect">How it works</a><a href="#model">The model</a><a href="#lives">Simulation</a><a href="#pricing">Pricing</a>
+  <a class="btn btn--black" href="#join"><span class="dot"></span>Join the waitlist</a>
+</div>
+
+<div class="progress" aria-hidden="true"><i class="progress__line"></i><i class="progress__knot"><svg viewBox="0 0 24 24"><path d="M12 3c5 0 7 4 4 7s-9 2-8-2 8-3 9 2-3 10-7 10" fill="none" stroke="#E0267D" stroke-width="2.2" stroke-linecap="round"/></svg></i></div>
+
+<div class="dock">
+  <span class="dock__tile" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 24c6-12 12 8 18-4s10-6 10 2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+  <a class="btn btn--black" href="#join">Create your twin</a>
+</div>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero__copy">
+    <p class="kicker">Dhaaga · the thread that ties</p>
+    <h1 class="hero__title ink"><span class="line">Your twin meets</span><span class="line">a million rishtas.</span><span class="line red">You meet one.</span></h1>
+    <p class="hero__lede">An AI twin of you sits through a million first meetings tonight. In the morning you get one name, one table and one time.</p>
+    <div class="hero__ctas"><a class="btn btn--black" href="#join"><span class="dot"></span>Create your twin</a><a class="btn btn--line wob" href="#connect">How it works</a></div>
+  </div>
+  <div class="phone phone--hero wob" aria-label="Twin radar">
+    <div class="phone__notch"></div>
+    <p class="phone__label">Tonight</p>
+    <div class="radar"><canvas class="radar__cv" width="300" height="300"></canvas><i class="radar__me"></i></div>
+    <p class="phone__count"><b class="js-live">1,204,331</b><span>meetings in progress</span></p>
+    <div class="match wob"><span class="match__av"></span><span class="match__txt"><b>Meera, 29</b><small>Best match so far</small></span><b class="match__pct">94.12%</b></div>
+  </div>
+</section>
+
+<section class="city" aria-label="City at night">
+  <canvas class="city__cv"></canvas>
+  <p class="city__line ink">Every lit window is a chai.<br>Every chai is a twin.</p>
+</section>
+
+<div class="marquees" aria-hidden="true">
+  <div class="marquee marquee--black"><div class="marquee__track"><span>Your twin meets millions ✶ You meet one ✶ No biodata ✶ No small talk ✶ </span></div></div>
+  <div class="marquee marquee--red"><div class="marquee__track"><span>धागा ✶ The thread that ties ✶ Made for one ✶ धागा ✶ The thread that ties ✶ Made for one ✶ </span></div></div>
+</div>
+
+<section class="app" id="app">
+  <p class="kicker">The app</p>
+  <h2 class="h2 ink">Three screens. That's the whole app.</h2>
+  <div class="app__phones">
+    <div class="phone wob">
+      <div class="phone__notch"></div><p class="phone__label">Tonight</p>
+      <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#E6DCC8" stroke-width="10"/><circle class="ring__val" cx="60" cy="60" r="48" fill="none" stroke="#E0267D" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 60 60)"/></svg>
+      <p class="phone__count"><b class="js-ring">0%</b><span>of tonight's meetings done</span></p>
+    </div>
+    <div class="phone wob">
+      <div class="phone__notch"></div><p class="phone__label">Match found</p>
+      <div class="card-meera"><span class="match__av big"></span><b>Meera</b><small>29 · Architect · Pune</small><b class="match__pct">94.12%</b><small>Your twins talked for 3 hours and 7 minutes.</small></div>
+    </div>
+    <div class="phone wob">
+      <div class="phone__notch"></div><p class="phone__label">Booked</p>
+      <div class="ticket wob"><small>Lunch</small><b>Sunday · 1:00 PM</b><small>Table for two, by the window</small><span class="ticket__stamp ink">Booked</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="act act--one">
+  <p class="act__label">Act I</p>
+  <h2 class="h2 ink">You, last month.</h2>
+  <div class="act__grid">
+    <div class="swipes"><b class="js-swipes">0</b><span>biodatas</span><small>to get three replies, one of them from an aunty.</small></div>
+    <ul class="notifs" aria-label="Notifications">
+      <li>New biodata <small>2h ago</small></li><li>Hi beta <small>seen</small></li><li>Kundli matched! <small>yesterday</small></li>
+      <li>haha <small>seen</small></li><li>Are you still looking? <small>Sun</small></li><li>lol <small>seen</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pin3" aria-label="Turning point">
+  <div class="pin3__stage">
+    <h2 class="pin3__line ink">There's a faster way.</h2>
+    <h2 class="pin3__line ink">This is where you're made.</h2>
+    <h2 class="pin3__line ink red">Welcome to Dhaaga.</h2>
+  </div>
+</section>
+
+<section class="connect" id="connect">
+  <p class="kicker">How it works</p>
+  <h2 class="h2 ink">Connect your life. We grow a twin.</h2>
+  <div class="connect__wrap">
+    <ul class="svc">
+      <li><i>♫</i>Music <span>Connect</span></li><li><i>◐</i>Photos <span>Connect</span></li><li><i>✉</i>Messages <span>Connect</span></li><li><i>▦</i>Calendar <span>Connect</span></li>
+      <li><i>✎</i>Notes <span>Connect</span></li><li><i>⌖</i>Places <span>Connect</span></li><li><i>♥</i>Fitness <span>Connect</span></li><li><i>❡</i>Reading <span>Connect</span></li>
+    </ul>
+    <div class="scan wob">
+      <canvas class="scan__cv" width="420" height="420"></canvas>
+      <p class="scan__pct">Generating twin <b class="js-gen">0%</b></p>
+    </div>
+    <div class="traits">
+      <p class="traits__stats"><b class="js-points">0</b> data points · <b class="js-hours">0</b> hours of voice</p>
+      <div class="chips"><span>Night owl</span><span>Dry humour</span><span>Says sorry too much</span><span>Makes chai at midnight</span><span>Hates small talk</span><span>Reads the ending first</span><span>Dog person</span><span>Early to everything</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="act act--two" id="join">
+  <p class="act__label">Act II</p>
+  <h2 class="h2 ink">Tell it what you won't tell your mother.</h2>
+  <form class="quiz wob" onsubmit="return false">
+    <fieldset><legend>A perfect Sunday is</legend>
+      <label><input type="radio" name="fri" value="a family lunch" checked> A family lunch</label>
+      <label><input type="radio" name="fri" value="a long drive"> A long drive</label>
+      <label><input type="radio" name="fri" value="staying in"> Staying in</label></fieldset>
+    <fieldset><legend>How far would you move for love? <output class="js-km">12 km</output></legend>
+      <input type="range" min="1" max="100" value="12" name="km" aria-label="Distance in kilometres"></fieldset>
+    <fieldset><legend>Deal-breakers</legend>
+      <label><input type="checkbox" name="db" value="late"> Always late</label>
+      <label><input type="checkbox" name="db" value="rude to waiters" checked> Rude to waiters</label>
+      <label><input type="checkbox" name="db" value="no books"> No books at home</label></fieldset>
+    <p class="quiz__out">Your twin is looking for someone who loves <b class="js-q1">a family lunch</b>, within <b class="js-q2">12 km</b>, and is never <b class="js-q3">rude to waiters</b>.</p>
+    <button class="btn btn--black" type="button" data-twin><span class="dot"></span>Create your twin</button>
+  </form>
+</section>
+
+<section class="hall" aria-label="Hall 7">
+  <p class="act__label">Act III</p>
+  <h2 class="h2 ink">Hall 7. <span class="js-hall">48,000</span> twins, waiting.</h2>
+  <canvas class="hall__cv"></canvas>
+  <div class="hall__stats"><p><b class="js-first">0</b><span>first meetings an hour</span></p><p><b>×1000</b><span>faster than you</span></p></div>
+</section>
+
+<section class="math">
+  <h2 class="h2 ink">Here is the math.</h2>
+  <ol class="math__rows">
+    <li><b>8,000,000</b><span>people in your city</span></li>
+    <li><b>412,000</b><span>in your age range</span></li>
+    <li><b>61,800</b><span>want what you want</span></li>
+    <li><b>1,150</b><span>your twin actually clicks with</span></li>
+    <li><b class="red">1</b><span>lunch on Sunday</span></li>
+  </ol>
+</section>
+
+<section class="model" id="model">
+  <div class="model__pin">
+    <div class="model__head"><p class="kicker">The model</p><h2 class="h2 ink js-stage-title">Population</h2>
+      <ol class="model__stages"><li class="is-on">Population</li><li>Funnel</li><li>Lifetimes</li></ol>
+      <p class="model__cap js-stage-cap">Every dot is a person your twin could meet.</p></div>
+    <canvas class="model__cv"></canvas>
+  </div>
+</section>
+
+<section class="steps">
+  <h2 class="h2 ink">Six steps to Sunday.</h2>
+  <ol class="steps__list">
+    <li><b>01</b><span>Connect your apps</span><small>Read only. You can pull the plug any time.</small></li>
+    <li><b>02</b><span>Answer twelve questions</span><small>The ones nobody asks at a first meeting.</small></li>
+    <li><b>03</b><span>Meet your twin</span><small>Talk to it. Correct it. It learns fast.</small></li>
+    <li><b>04</b><span>Let it go out</span><small>A million meetings while you sleep.</small></li>
+    <li><b>05</b><span>Get one name</span><small>And why it chose them.</small></li>
+    <li><b>06</b><span>Show up</span><small>The table is booked. Bring yourself.</small></li>
+  </ol>
+</section>
+
+<section class="lives" id="lives">
+  <aside class="sim">
+    <p class="kicker">Simulation</p>
+    <p class="sim__big"><b class="js-lives">1,150</b><span>lives simulated</span></p>
+    <p class="sim__pct"><b class="js-survive">96</b>% still together</p>
+    <ul class="sim__delta"><li>+ <b class="js-d1">0</b> laughed at the same joke</li><li>− <b class="js-d2">0</b> fought about the dishes</li></ul>
+    <svg class="spark" viewBox="0 0 200 50" preserveAspectRatio="none"><path class="spark__p" d="" fill="none" stroke="#E0267D" stroke-width="2"/></svg>
+    <ol class="chapters">
+      <li data-c="0"><span>First rain</span><b>96</b></li><li data-c="1"><span>Flat-pack</span><b>91</b></li><li data-c="2"><span>End of the world</span><b>99</b></li>
+      <li data-c="3"><span>3:07 together</span><b>88</b></li><li data-c="4"><span>Fifty years</span><b>97</b></li><li data-c="5"><span>Redacted</span><b>—</b></li>
+    </ol>
+  </aside>
+  <div class="scenes">
+    <article class="scene" data-c="0"><h3 class="h3 ink">First rain</h3><p>Move your cursor. The wind is yours.</p><canvas class="rain"></canvas></article>
+    <article class="scene" data-c="1"><h3 class="h3 ink">Flat-pack</h3><p>The real test. Click to drop another box.</p><div class="ikea"></div></article>
+    <article class="scene" data-c="2"><h3 class="h3 ink">End of the world</h3><p>Scroll back to rewind.</p><div class="meteor"><i class="meteor__rock"></i><i class="meteor__city"></i><p class="meteor__txt">They held hands anyway.</p></div></article>
+    <article class="scene" data-c="3"><h3 class="h3 ink">3:07 together</h3><p>The longest phone call. Neither hung up.</p><svg class="clock" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="#1A1238" stroke-width="3"/><line class="clock__h" x1="100" y1="100" x2="100" y2="55" stroke="#1A1238" stroke-width="6" stroke-linecap="round"/><line class="clock__m" x1="100" y1="100" x2="100" y2="25" stroke="#E0267D" stroke-width="3" stroke-linecap="round"/></svg></article>
+    <article class="scene" data-c="4"><h3 class="h3 ink">Fifty years</h3><p>Same bench. Different knees.</p><div class="years"></div></article>
+    <article class="scene" data-c="5"><h3 class="h3 ink">Redacted</h3><p>Some things your twin keeps to itself.</p><p class="redact"><span>████████ ███ ██████</span><span>███ █████████ ████</span><span>██████ ██ ███</span></p></article>
+  </div>
+</section>
+
+<section class="tenk">
+  <h2 class="h2 ink">After <span class="red">10,000</span> lives, one name.</h2>
+  <a class="btn btn--black" href="#join"><span class="dot"></span>Create your twin</a>
+</section>
+
+<section class="count9">
+  <p class="count9__n"><b class="js-9412">0</b></p>
+  <p class="count9__cap">of 10,000 simulated lives with Meera ended together.</p>
+  <ul class="count9__list"><li>She laughs before the punchline</li><li>You both hate karela</li><li>Neither of you can parallel park</li><li>She'll forgive the dishes</li></ul>
+</section>
+
+<section class="finale">
+  <p class="act__label">Act IV</p>
+  <h2 class="finale__line ink">No more biodatas.</h2>
+  <h2 class="finale__line ink">No more "so, what do you do?"</h2>
+  <h2 class="finale__line ink red">Just Sunday.</h2>
+  <div class="invite wob" role="group" aria-label="Calendar invite">
+    <p class="invite__date"><b>SUN</b><span>20</span></p>
+    <div><b>Lunch with Meera</b><small>1:00 PM · Table for two</small><small>Going?</small>
+      <div class="invite__rsvp"><button type="button" data-r="yes">Yes</button><button type="button" data-r="maybe">Maybe</button><button type="button" data-r="no">No</button></div>
+      <p class="invite__msg" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<div class="marquee marquee--red marquee--flat" aria-hidden="true"><div class="marquee__track"><span>See you Sunday ✶ See you Sunday ✶ See you Sunday ✶ </span></div></div>
+
+<section class="pricing" id="pricing">
+  <h2 class="h2 ink">Pricing</h2>
+  <div class="tiers">
+    <article class="tier wob"><h3>Free</h3><p class="tier__p">₹0</p><ul><li>One twin</li><li>1,000 meetings a night</li><li>One name a week</li></ul><a class="btn btn--black" href="#join">Start free</a></article>
+    <article class="tier tier--mid wob"><h3>Lunch</h3><p class="tier__p">₹999<small>per lunch</small></p><ul><li>Unlimited meetings</li><li>Table booked for you</li><li>Pay only when you go</li></ul><a class="btn btn--white" href="#join">Book a lunch</a></article>
+    <article class="tier wob"><h3>Couples</h3><p class="tier__p">₹1,499<small>per month</small></p><ul><li>10,000 lives simulated</li><li>Anniversary planning</li><li>Twin therapy</li></ul><a class="btn btn--black" href="#join">For two</a></article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__big ink">dhaaga</p>
+  <div class="foot__row"><p>A Manestream demo site. Dhaaga doesn't exist, and nobody's data was read.</p><p>It's <b class="js-time">--:--</b> where you are. Someone's twin is ordering dessert.</p><p><a href="#top">Back to top ↑</a></p></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/matter.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
